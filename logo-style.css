@@ -124,7 +124,7 @@ body {
     width: 20rem;
     aspect-ratio: 1;
     position: relative;
-    border: none;
+    border: 2px solid hsl(350, 100%, 70%, 0.75);
     border-radius: 0;
     background: transparent;
     backdrop-filter: blur(0px); /* Adjust Backdrop blur from here */
@@ -144,7 +144,7 @@ body {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    border: 2px solid hsl(350, 100%, 70%, 0.75);
+    border: 0px solid hsl(350, 100%, 70%, 0.75);
     /* box-shadow: 5px 5px 1rem 0.5rem hsl(350, 100%, 70%, 0.75); Adjust inset glow from here */
     opacity: 0;
     pointer-events: none;

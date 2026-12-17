@@ -239,21 +239,19 @@ function submitGuess() {
 
   updateKeyColors(guess, statuses);
 
-  const isWin = statuses.every((s) => s === "correct");
-  if (isWin) {
-    const guessesUsed = gameState.currentRow + 1;
-    gameState.isOver = true;
-    gameMessage.textContent =
-      "You won in " + guessesUsed + (guessesUsed === 1 ? " guess!" : " guesses!");
-    gameOverActions.hidden = false;
-    return;
-  }
-
+  // Count this guess first, so the info bar is correct for every outcome
   gameState.currentRow += 1;
   gameState.currentGuess = "";
   updateGameInfo();
 
-  if (gameState.currentRow >= gameState.maxGuesses) {
+  const isWin = statuses.every((s) => s === "correct");
+  if (isWin) {
+    const guessesUsed = gameState.currentRow;
+    gameState.isOver = true;
+    gameMessage.textContent =
+      "You won in " + guessesUsed + (guessesUsed === 1 ? " guess!" : " guesses!");
+    gameOverActions.hidden = false;
+  } else if (gameState.currentRow >= gameState.maxGuesses) {
     gameState.isOver = true;
     gameMessage.textContent = "Game over! The word was " + gameState.secret;
     gameOverActions.hidden = false;

@@ -48,6 +48,19 @@ function getWordList(length) {
   return WORDS_5;
 }
 
+/* Valid-guess Sets, built once per length on first use */
+const validSets = {};
+
+function getValidSet(length) {
+  if (!validSets[length]) {
+    let list = VALID_5;
+    if (length === 4) list = VALID_4;
+    if (length === 6) list = VALID_6;
+    validSets[length] = new Set(cleanWordList(list, length));
+  }
+  return validSets[length];
+}
+
 function getDifficultyName(maxGuesses) {
   if (maxGuesses === 7) return "Easy";
   if (maxGuesses === 5) return "Hard";
@@ -210,6 +223,11 @@ function submitGuess() {
   }
 
   const guess = gameState.currentGuess;
+  if (!isValidWord(guess, getValidSet(gameState.length))) {
+    gameMessage.textContent = "Not in word list";
+    return;
+  }
+
   const statuses = scoreGuess(guess, gameState.secret);
   const row = boardEl.children[gameState.currentRow];
 

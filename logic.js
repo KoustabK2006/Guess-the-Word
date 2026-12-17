@@ -36,6 +36,14 @@ function pickWord(list, length) {
 }
 
 /**
+ * Returns true if guess exists in validSet (a Set of uppercase words).
+ */
+function isValidWord(guess, validSet) {
+  if (typeof guess !== "string" || !(validSet instanceof Set)) return false;
+  return validSet.has(guess.toUpperCase());
+}
+
+/**
  * Scores a guess against a secret word using two-pass duplicate handling.
  * Returns an array of "correct", "present", or "absent" for each position.
  */

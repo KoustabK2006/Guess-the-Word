@@ -24,15 +24,18 @@ function cleanWordList(list, length) {
 }
 
 /**
- * Returns a random valid word of the requested length from list,
- * or null if no valid words exist.
+ * Returns a shuffled copy of array (Fisher-Yates shuffle).
+ * The original array is not changed.
  */
-function pickWord(list, length) {
-  const validWords = cleanWordList(list, length);
-  if (validWords.length === 0) return null;
-
-  const index = Math.floor(Math.random() * validWords.length);
-  return validWords[index];
+function shuffle(array) {
+  const result = array.slice();
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = result[i];
+    result[i] = result[j];
+    result[j] = temp;
+  }
+  return result;
 }
 
 /**

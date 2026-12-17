@@ -48,6 +48,32 @@ function getWordList(length) {
   return WORDS_5;
 }
 
+/* Shuffle bags: every answer of a length is used once before any repeats */
+const wordBags = {};
+const lastSecrets = {};
+
+function nextSecret(length) {
+  let bag = wordBags[length];
+
+  if (!bag || bag.length === 0) {
+    const words = cleanWordList(getWordList(length), length);
+    if (words.length === 0) return null;
+
+    bag = shuffle(words);
+    // Don't start a new round with the word that ended the last one
+    const last = bag.length - 1;
+    if (bag.length > 1 && bag[last] === lastSecrets[length]) {
+      bag[last] = bag[0];
+      bag[0] = lastSecrets[length];
+    }
+    wordBags[length] = bag;
+  }
+
+  const word = bag.pop();
+  lastSecrets[length] = word;
+  return word;
+}
+
 /* Valid-guess Sets, built once per length on first use */
 const validSets = {};
 
@@ -103,7 +129,7 @@ function setSelectedButton(container, targetBtn) {
 }
 
 function startGame() {
-  const chosen = pickWord(getWordList(gameState.length), gameState.length);
+  const chosen = nextSecret(gameState.length);
   if (!chosen) {
     startMessage.textContent =
       "No " + gameState.length + "-letter words added yet.";

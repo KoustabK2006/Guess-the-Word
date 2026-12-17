@@ -52,11 +52,11 @@ The on-screen keyboard keeps the best colour each letter has earned, so you can 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/KoustabK2006/Wordle.git
+   git clone https://github.com/KoustabK2006/Guess-the-Word.git
    ```
 2. **Open the project folder**
    ```bash
-   cd Wordle
+   cd Guess-the-Word
    ```
 3. **Run the game**: open `index.html` in any modern browser, or use the VS Code *Live Server* extension.
 
@@ -129,7 +129,7 @@ No installation or build step is needed. An internet connection is required to l
 ## 📁 Project Structure
 
 ```
-Wordle/
+Guess-the-Word/
 ├── assets/
 │   ├── preview-1.png      # Screenshots used in this README
 │   ├── preview-2.png

@@ -115,6 +115,7 @@ function startGame() {
   gameState.currentGuess = "";
   gameState.keyStatus = {};
   gameState.isOver = false;
+  resetBackBtn();
 
   startMessage.textContent = "";
   gameMessage.textContent = "";
@@ -282,7 +283,34 @@ function handleKey(key) {
   }
 }
 
+/* Two-step "Back to menu": first click asks, second click leaves */
+const LEAVE_CONFIRM_MS = 3000;
+let leavePending = false;
+let leaveTimer = null;
+
+function isGameInProgress() {
+  return !gameState.isOver &&
+    (gameState.currentRow > 0 || gameState.currentGuess.length > 0);
+}
+
+function resetBackBtn() {
+  leavePending = false;
+  clearTimeout(leaveTimer);
+  backBtn.textContent = "Back to menu";
+}
+
+function handleBackClick() {
+  if (isGameInProgress() && !leavePending) {
+    leavePending = true;
+    backBtn.textContent = "Leave game?";
+    leaveTimer = setTimeout(resetBackBtn, LEAVE_CONFIRM_MS);
+    return;
+  }
+  backToMenu();
+}
+
 function backToMenu() {
+  resetBackBtn();
   gameScreen.hidden = true;
   startPanel.hidden = false;
   startMessage.textContent = "";
@@ -313,7 +341,7 @@ startBtn.addEventListener("click", () => {
 
 backBtn.addEventListener("click", () => {
   backBtn.blur();
-  backToMenu();
+  handleBackClick();
 });
 
 playAgainBtn.addEventListener("click", () => {

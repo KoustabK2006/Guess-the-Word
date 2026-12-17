@@ -145,6 +145,7 @@ Guess-the-Word/
 ├── words.js               # Secret word lists and valid-guess dictionary
 ├── logic.js               # Pure game logic: word cleanup, shuffle, scoring
 ├── main.js                # Game state, rendering, input and logo bloom
+├── site.webmanifest       # Home screen icon and app settings
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE

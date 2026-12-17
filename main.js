@@ -333,6 +333,11 @@ document.addEventListener("keydown", (e) => {
   if (gameScreen.hidden || gameState.isOver) return;
 
   if (e.key === "Enter") {
+    // Let Enter press a focused button or link (except the logo itself)
+    const focused = document.activeElement;
+    if (focused && focused.matches("button, a") && !focused.classList.contains("logo")) {
+      return;
+    }
     e.preventDefault();
     handleKey("ENTER");
   } else if (e.key === "Backspace") {

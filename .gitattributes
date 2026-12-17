@@ -1,0 +1,14 @@
+# Let Git detect text files and always use LF line endings
+# (in the repo and in the working folder, on every OS)
+* text=auto eol=lf
+
+# Binary files: never change line endings or show text diffs
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.woff binary
+*.woff2 binary

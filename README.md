@@ -10,7 +10,7 @@ Pick 4, 5 or 6 letters, choose how many guesses you get, and find the hidden wor
 
 - 🔢 **Three word lengths**: play with 4-, 5- or 6-letter words
 - 🎚️ **Three difficulty levels**: Easy (7 guesses), Medium (6) and Hard (5)
-- 📖 **Real dictionary check**: over 27,000 accepted guesses, so made-up words like `ZZZZZ` are rejected without costing a guess
+- 📖 **Real dictionary check**: over 27,000 accepted guesses, so made-up words are rejected without costing a guess
 - 🎯 **Hand-picked answers**: about 3,000 common, everyday secret words, with rare and tricky ones filtered out
 - 🔁 **No repeats**: every secret word of a length is played once before any word comes back
 - 🟩 **Accurate colour hints**: repeated letters are scored correctly, just like the classic game
